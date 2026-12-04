@@ -11,9 +11,10 @@ established during `eave-bo`, with none of the prior code, configuration or
 material. See [README.md](README.md) for the complete goals and jumping-off brief.
 
 Success means turning daily voice recordings (originally DJI Mic 3 recordings on
-Windows) into trustworthy, timestamped, speaker-labelled transcripts with an
-appliance-like, low-maintenance experience—while staying completely free to choose
-a fresh architecture, scope or new product direction from day one.
+Windows) into trustworthy, timestamped, speaker-labelled transcripts—useful both
+for direct reading and for future AI access—with an appliance-like, low-maintenance
+experience, while staying completely free to choose a fresh architecture, scope or
+new product direction from day one.
 
 ## Boundaries
 
