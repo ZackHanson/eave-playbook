@@ -5,39 +5,61 @@ Read the shared workflow handbook at
 
 ## Purpose and success
 
-A clean-slate successor project to `eave-bo`, owned by Zack. It carries forward
-the full goals, product direction, reliability philosophy and privacy principles
-established during `eave-bo`, with none of the prior code, configuration or
-material. See [README.md](README.md) for the complete goals and jumping-off brief.
+Owner: Zack. This is the documentation-only setup-playbook repository for Eave,
+a clean-slate successor to `eave-bo`. [README.md](README.md) is the human
+starting point; [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) instructs a recipient's
+coding agent to inspect the host, select suitable local audio tooling and
+speech/diarization/voice models, build, install, and verify the complete local
+voice-transcript appliance on that machine.
 
-Success means turning daily voice recordings (originally DJI Mic 3 recordings on
-Windows) into trustworthy, timestamped, speaker-labelled transcripts—useful both
-for direct reading and for future AI access—with an appliance-like, low-maintenance
-experience, while staying completely free to choose a fresh architecture, scope or
-new product direction from day one.
+Success means enabling any recipient's coding agent to deliver an
+appliance-like, low-maintenance, local-first system that turns daily voice
+recordings (originally DJI Mic 3 recordings on Windows, or any approved
+microphone/drop-in source) into trustworthy, timestamped, speaker-labelled
+Markdown transcripts—structured primarily for **downstream AI access**, as the
+human will almost never need to read through archived transcripts directly.
 
 ## Boundaries
 
 - **Fresh start only:** Do not copy source code, scripts, tests, configs, models
   or personal material from `eave-bo`. Do not alter `eave-bo`'s live watcher,
   recordings, runtime state or repository from this project.
+- **Documentation-only repository:** Build, install, and test the application in
+  a separate recipient project folder by following [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md).
+  Repository edits do not authorize software installation, background tasks,
+  device watching, or changes to private local data.
 - **Privacy and local-first defaults:** Keep recordings, transcripts, voice
-  profiles/embeddings, review drafts, runtime state, downloaded models, credentials
-  and local settings out of Git and hosted-model prompts. Default to local speech
-  processing; do not introduce cloud speech inference, external sharing, new device
-  access or unattended system hooks without explicit owner authorization.
-- **Data integrity and explicit identity:** Preserve source audio untouched, avoid
-  silent overwrites of existing transcripts or archives, and keep speaker identity
-  enrollment explicit and user-confirmed rather than automatic or inferred.
-- **Repository scope:** Currently a local Git repository only; no remote repository,
-  backup policy or release target has been configured or authorized yet.
+  profiles/embeddings, review drafts, runtime state, downloaded models,
+  credentials, and local settings out of Git and hosted-model prompts. Default
+  to 100% offline local speech processing; do not introduce cloud speech
+  inference, external sharing, new device access, or unattended system hooks
+  without explicit owner authorization.
+- **Data integrity and explicit identity:** Preserve source audio untouched,
+  avoid silent overwrites of existing transcripts or archives, and keep speaker
+  identity enrollment explicit and user-confirmed rather than automatic or
+  inferred.
+- **Repository scope:** Public GitHub repository at
+  `https://github.com/ZackHanson/eave-playbook` (`origin`). Documentation-only
+  playbook repository; no application runtime or private data lives here.
+
+## Run and verify
+
+For documentation changes, check local Markdown links, playbook version
+discipline (bump `Playbook version` in [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md)
+whenever changing instructions), internal section/reference consistency, and
+`git diff --check` whitespace.
 
 ## Current work
 
-- **State (December 4, 2026):** Project initialized cleanly in T3 Code with
-  `AGENTS.md`, `AgentHandbook.md` and `README.md` capturing the goals, design
-  principles, boundaries and jumping-off points from `eave-bo`. Zero code or
-  material was carried over.
-- **Checks:** Not applicable yet (documentation-only clean slate).
-- **Next action:** Wait for Zack's new idea and direction to define the fresh
-  architecture, scope and first concrete milestone.
+- **State (December 8, 2026):** Published the Eave setup playbook to public
+  GitHub repository `https://github.com/ZackHanson/eave-playbook`. Updated
+  [README.md](README.md) to match `scrubbed-workspace`'s concise quick-start
+  style, updated [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) to Playbook version
+  `2026-12-08.2` (explicitly embedding the three user-experience principles and
+  pointing problem reporting to
+  `https://github.com/ZackHanson/eave-playbook/issues`), and included the
+  privacy-safe [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md).
+- **Checks:** Verified local Markdown links, playbook version header, 14-phase
+  heading alignment, `git diff --check`, commit, and remote push to `origin/main`.
+- **Next action:** Test-drive [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) in a fresh
+  empty project folder and refine based on real setup runs.

@@ -1,85 +1,85 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# eave-playbook
 
-# eave playbook
+Eave turns daily voice recordings from your microphone or a drop-in folder into
+local-first, timestamped, speaker-labelled transcripts structured for downstream
+AI tools. Everything runs on your computer like a low-maintenance appliance,
+keeping raw audio and voice profiles strictly local. Give this playbook to your
+coding agent to build and set up your appliance.
 
-A clean-slate project carrying forward the goals, design philosophy, and lessons learned from `eave-bo`—with none of the prior code or material—as a jumping-off point for a fresh direction.
+## Start here
 
-## Core Vision: Appliance-Like Reliability
+1. Open Claude, Codex, or your preferred coding agent. It needs to edit files
+   and run commands on your computer. A chat-only model can help you get that
+   set up first.
+2. For first setup, create a **new, empty project folder on your computer**.
+   On Windows, use File Explorer to create
+   `C:\Users\YOUR-USERNAME\Projects\eave`, replacing `YOUR-USERNAME` with your
+   Windows username. On Mac/Linux, use `~/Projects/eave`.
+3. In your coding agent, choose its option to open a local folder and select
+   that exact folder. Use the local-folder picker, rather than just naming a
+   chat project. Keep recordings, voice profiles, transcripts and runtime data
+   outside this folder.
+4. Open [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) on GitHub and use **Download raw
+   file** (the download button in the file toolbar). Alternatively, choose
+   **Raw** and save that raw text. Save it as `SETUP-PLAYBOOK.md` in your new
+   project folder. Do not use **Save page as** on GitHub's rendered file page:
+   that saves an HTML webpage. Open the saved file in a text editor and check
+   that it starts with `# Build and install` and includes a **Playbook version**,
+   rather than HTML.
+5. Start a chat in that project and paste the prompt below.
+6. Answer its big-picture questions and follow any local device-approval or
+   installation steps it walks you through. At the end, have it demonstrate the
+   appliance and show you how to open, pause, resume and use it.
 
-The north star is software that behaves like a dependable appliance: **you plug in your microphones (or drop in recordings), and it handles the routine work with very little attention.**
+You do not need to install the required software, audio tools or speech models
+beforehand. Keep real recordings, transcripts, speaker names and any optional
+tokens out of the chat. The agent should explain any specific installation step
+needing administrator approval; do not give it blanket administrator access or
+disable your computer's security protections. You can pause setup at any time.
 
-- **Audience:** Zack—both for direct reading and for **future AI access** to a clean, trustworthy transcript archive.
-- **Low-maintenance by design:** Aim for occasional planned maintenance while the software handles everyday hiccups on its own.
-- **Automatic troubleshooting first:** Recover automatically from ordinary interruptions (restarts, disconnected devices, temporary file locks, unavailable sync folders) and call on the user only when a genuine decision or physical action is needed.
-- **Simple, durable architecture:** Minimize fragile dependencies and outside services that can break or disappear. Keep setup reproducible, updates controlled and reversible, and machine recovery straightforward.
+### Returning to an existing setup
 
-## Functional Goals
+1. Open your coding agent and select the same project folder you used before.
+2. Paste this message:
 
-### 1. Frictionless, Safe Ingestion
-- Support **automatic USB import** from explicitly approved microphone volumes (remembering volume identity even if drive letters change), alongside manual drop-in of individual audio files or nested recording folders.
-- **Never modify or delete originals** on the recording device.
-- Handle real-world DJI Mic 3 audio formats cleanly (including **32-bit float / IEEE float32 WAV** recordings).
-- Wait for files to finish settling, verify copied bytes before treating a recording as ready, and prevent duplicate imports or duplicate transcriptions.
-- Keep device importing **independent from transcription** so long processing jobs never delay microphone checks or hold up safe ejection.
-- Show a **trustworthy, fresh "safe to eject" signal** only after a current, error-free scan with no disappearing files or connection changes; processing continues from local copies once safely unplugged.
+   > Read SETUP-PLAYBOOK.md and check what has already been set up in this
+   > folder and on my computer. Look for the setup receipt (the record of
+   > previous setup steps and checks), and verify what is installed and working.
+   > Explain in plain language where things stand and what still needs to be
+   > done, then continue from there—keeping me in charge of big-picture choices,
+   > handling the technical details yourself, and giving me brief progress
+   > updates along the way. Preserve my existing work, recordings, transcripts,
+   > voice profiles and pause state. If there is no receipt, inspect what is
+   > here before making changes. Do not start over or turn live USB watching or
+   > external archive handoff back on automatically.
 
-### 2. Local-First Transcription & Provenance-Preserving Archives
-- Run transcription, speaker diarization, and voice matching **locally**—no cloud speech inference, and no internet required for processing.
-- Produce **one timestamped, speaker-labelled Markdown transcript per recording**, explicitly marked as unreviewed so important passages can be verified against retained local audio, and structured cleanly enough for both human reading and downstream AI workflows.
-- Preserve recording identity and chronology:
-  - Derive archive dates from original recording filename timestamps (in local timezone), never copy/upload times, with explicit **Unknown date** handling when timestamps are missing.
-  - Preserve source filenames, content hashes, and clean handling of original/edited microphone file pairs as a single recording.
-  - Retain processed local audio safely; keep failed inputs intact.
-- **Avoid wasted or duplicate work:** Guard against competing background workers (single-instance safety) and recover cleanly from interrupted commits so completed transcription work is not repeated after a crash or shutdown.
-- **Never silently overwrite** existing transcripts or archive copies. Deliberate regeneration of missing transcripts should require an explicit user control rather than happening as a side effect of ordinary retries.
-- Decouple local completion from external archive handoff (such as a Google Drive desktop-sync folder):
-  - Handing a file to a sync folder is not proof of cloud upload.
-  - One blocked or conflicting archive file must stay queued for retry or review without stalling later transcripts.
+You do not need to create another folder or repeat the first-time setup prompt.
 
-### 3. Conservative, User-Controlled Voice Identification
-- Support identifying recurring speakers locally via enrolled voice profiles, fed from either reviewed solo clips or a guided review of turns from real conversations.
-- **Explicit human confirmation only:**
-  - Names are supplied and confirmed by the user—never inferred from transcript text, never auto-learned, and never auto-promoted.
-  - Skipped, uncertain, very short, silent, or overlapping speech never trains a profile.
-  - Uncertain, short, competing, or unmatched speech always falls back conservatively to recording-scoped generic speaker labels.
-- Keep voice-setup clips separate from the daily transcription inbox so setup audio is not accidentally processed into the main archive.
-- Support resumable, incremental voice review with atomic, idempotent submissions so partial work is preserved and audio is never double-counted.
-- Keep voice profiles and embeddings strictly local; only the chosen display names appear in completed transcripts.
+### Prompt to paste
 
-### 4. Calm, Understandable Status & Controls
-- Make current state obvious at a glance, clearly separating normal operation, automatic recovery, and real issues: running, pausing, paused, waiting/idle, **recovering automatically**, archive handoff waiting, or **needs attention**.
-- Provide simple, direct entry points for everyday use (inbox, status, archive, and optional sign-in startup).
-- Provide readable local timestamps, live per-stage progress (importing, loading models, reading audio, diarizing, matching voices, transcribing, saving, archiving), and compact recent activity—keeping raw technical logs tucked away unless needed.
-- **Respect pause durably:** Pausing finishes in-flight work cleanly (including active copies and current recording) and stays paused across restarts and sign-ins until explicitly resumed.
-- Surface **actionable attention messages** with suggested next steps for issues that actually need human help (corrupt audio, full disk, exhausted retries, archive transcript conflicts), while handling temporary issues quietly in the background.
-- Keep alerts honest and self-cleaning: removing a problematic input clears its stale alert, and replacing/correcting an input automatically rechecks it once settled.
+```text
+Read SETUP-PLAYBOOK.md and follow it to build, install and test my own complete
+local Eave voice-transcript appliance in this project folder. Assume only my
+operating system is installed. Inspect my computer, choose suitable local audio
+tooling and speech/diarization/voice models, and install what is missing.
 
-### 5. Controlled Recovery & Lifecycle
-- Classify errors cleanly into:
-  - **Transient failures** (temporary file locks, brief I/O or database busyness, unavailable sync folders): automatic retries with persistent backoff budgets that survive restarts, while other recordings keep moving forward.
-  - **Persistent background/scan failures:** retry quietly in a recovering state first, then escalate to **needs attention** if the failure continues past a threshold (while still retrying).
-  - **Permanent or conflict failures** (corrupt audio, full disk, transcript conflicts, exhausted retries): stop retrying automatically and surface a clear suggested action—never bypassing pause, overwriting conflicts, or triggering unintended regeneration.
-- Keep installation, dependency pinning, updates, rollback, and full-machine recovery straightforward so moving or replacing hardware does not mean rebuilding everything by hand.
+Keep me in charge of big-picture decisions (with plain-language options and
+recommended defaults), and handle the technical details yourself—do not bother
+me with implementation choices, codecs, model tags or raw logs unless a real
+tradeoff, account requirement or permission prompt needs my say-so.
 
-## Privacy & Operational Boundaries
+Hold my hand and keep me in the loop as you work: first explain your plan in
+plain language and ask your big-picture questions in one short message, then
+give brief, jargon-free updates as you move through each stage (including a
+heads-up before long downloads or tests, and whether anything is needed from me
+yet). When you do need a manual step from me, guide me one simple action at a
+time, tell me what to look for, and wait for my confirmation before continuing
+dependent steps. Keep real recordings, transcripts, voice profiles and any
+optional tokens out of this chat; help me handle them through secure local
+setup.
 
-- **Strictly private by default:** Recordings, transcripts, voice profiles/embeddings, review drafts, runtime state, downloaded models, credentials, and local configuration stay local and out of Git and cloud prompts.
-- **Minimal external footprint:** Only completed Markdown transcripts leave the local workspace if and when handed to an approved archive destination.
-- **Explicit opt-in:** No unapproved input devices, no unrequested cloud services, no silent destructive changes, and no automatic background changes to live system settings.
-
-## Jumping-Off Point (From `eave-bo`)
-
-This project starts with a blank slate—no legacy code, tests, scripts, or data—while carrying forward what was learned:
-
-- **Validated direction:** Local transcription and diarization (including 32-bit float WAVs), opt-in verified USB import decoupled from inference, fresh eject-readiness signaling, durable pause/resume, per-file archive retry, persistent automatic transient-failure recovery with escalation and self-cleaning alerts, archive-conflict visibility, explicit voice-review enrollment, and calm status reporting.
-- **Open areas & ideas ready to rethink from scratch:**
-  - **Downstream AI use of the archive:** Designing transcripts and metadata with future AI workflows in mind—not just human reading.
-  - **Hands-off operations & alerting:** Worker-crash supervision, self-service installation repair, and external notifications so you are notified only when attention is genuinely needed instead of having to check a status window.
-  - **Faster speaker onboarding:** Own-voice setup, quicker enrollment flows, or a playable per-person voice sample library (previously discussed, not built).
-  - **Real-world accuracy:** Evaluating and improving transcription/diarization under everyday microphone conditions (clothing noise, distant voices, overlapping speech, silence/hallucinations).
-  - **Full lifecycle & portability:** Verified private-data backup, effortless reinstall on a new machine, and a clean tested update/rollback workflow.
-  - **Fresh start:** Any new concept, workflow, or architecture to build next on top of these goals.
-
----
-
-Agent instructions and current state: [AgentHandbook.md](AgentHandbook.md).
+Finish with a working installation, a guided step-by-step walkthrough and
+short, plain-language everyday instructions (with technical details saved
+neatly in local docs). If you cannot work on my computer yet, first help me get
+a coding agent with the local access needed to do this.
+```
