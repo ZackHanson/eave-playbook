@@ -7,10 +7,10 @@ This guide is for **you**, and the [Playbook](SETUP-PLAYBOOK.md) is for your AI 
 
 ## What you'll have
 
-1. Voice recordings copied safely from your microphone or a drop-in folder and transcribed locally.
-2. A clean transcript archive your AI can read, with timestamps and speaker labels (never raw audio or voice profiles).
-3. A private place on your computer to add and review voices so transcripts use real speaker names.
-4. A simple way to check status, see when it's safe to eject your microphone, and pause or resume processing.
+1. 
+2.
+3. 
+
 
 ## Start here
 
