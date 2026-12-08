@@ -13,7 +13,7 @@ This guide is for **you**. The [setup playbook](SETUP-PLAYBOOK.md) is for your A
 
 ## Get started
 
-1. **Open a coding agent** (like Claude Code) that can edit files and run commands on your computer. *(Only have a chat app? Ask it to help you set one up first.)*
+1. **Open a coding agent** that can edit files and run commands on your computer. *(Only have a chat app? Ask it to help you set one up first.)*
 2. **Paste the prompt below.**
 3. **Follow along.** Answer a few big-picture questions and any setup steps. When it's done, ask it to demo Eave and show you how to use it.
 
