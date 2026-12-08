@@ -44,24 +44,25 @@ human will almost never need to read through archived transcripts directly.
 
 ## Run and verify
 
-For documentation changes, check local Markdown links, playbook version
-discipline (bump `Playbook version` in [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-whenever changing instructions), internal section/reference consistency, and
-`git diff --check` whitespace. After verification, commit and push changes to
-`origin/main` every time (per owner standing instruction).
+For documentation changes, run `python -m unittest discover -s tests -v` and
+`git diff --check` (covering local Markdown links, playbook version discipline—
+bump `Playbook version` in [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) whenever
+changing instructions—section/reference consistency, issue-template field sync,
+private-leak checks, and whitespace). After verification, commit and push
+changes to `origin/main` every time (per owner standing instruction).
 
 ## Current work
 
-- **State (December 8, 2026):** Published the Eave playbook to public
-  GitHub repository `https://github.com/ZackHanson/eave-playbook`. Renamed
-  the playbook to [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (Playbook version
-  `2026-12-08.2`, explicitly embedding the three user-experience principles and
-  pointing problem reporting to
-  `https://github.com/ZackHanson/eave-playbook/issues`), updated
-  [README.md](README.md) links and starter prompt, and included the privacy-safe
-  [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md).
-- **Checks:** Verified local Markdown links, zero em/en dashes in
-  [README.md](README.md), playbook version header, `git diff --check`, commit,
-  and remote push to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) in a fresh
-  empty project folder and refine based on real setup runs.
+- **State (December 8, 2026):** Tightened [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
+  to Playbook version `2026-12-08.3` (~34 KB / 476 lines, down ~57% bytes and
+  ~62% lines from `2026-12-08.2`), consolidating all hard invariants once near
+  the top, collapsing 14 phases into 7 milestone stages, replacing overlapping
+  receipts/taxonomy bureaucracy with one lightweight `setup-state.json`, fixing
+  fetch-truncation, model-selection, non-admin offline-egress, and reboot/
+  sleep-wake sequencing traps, committing to crisp YAML/ISO-8601/paired-file/CLI
+  defaults, and preserving all safety, privacy, audio, and human-UX invariants.
+  Added standard-library integrity suite [tests/test_playbook.py](tests/test_playbook.py).
+- **Checks:** Verified `python -m unittest discover -s tests -v` and
+  `git diff --check`, then committed and pushed to `origin/main`.
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-08.3`)
+  in a fresh empty project folder and refine based on real setup runs.
