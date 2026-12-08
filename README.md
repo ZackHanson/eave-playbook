@@ -18,5 +18,5 @@ This guide is for **You**. The [agent playbook](AGENT-PLAYBOOK.md) is for your A
 3. **Follow along.** Answer a few big-picture questions and any setup steps. When it's done, ask it to demo Eave and show you how to use it.
 
 ```text
-Read https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md and set up a working Eave voice-transcript system for me. Create and organize the project folder yourself.
+Read https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md and set up a working voice-transcript system for me. Create and organize the project folder yourself.
 ```
