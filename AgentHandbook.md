@@ -47,19 +47,22 @@ human will almost never need to read through archived transcripts directly.
 For documentation changes, check local Markdown links, playbook version
 discipline (bump `Playbook version` in [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md)
 whenever changing instructions), internal section/reference consistency, and
-`git diff --check` whitespace.
+`git diff --check` whitespace. After verification, commit and push changes to
+`origin/main` every time (per owner standing instruction).
 
 ## Current work
 
 - **State (December 8, 2026):** Published the Eave setup playbook to public
-  GitHub repository `https://github.com/ZackHanson/eave-playbook`. Updated
-  [README.md](README.md) to match `scrubbed-workspace`'s concise quick-start
-  style, updated [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) to Playbook version
-  `2026-12-08.2` (explicitly embedding the three user-experience principles and
-  pointing problem reporting to
-  `https://github.com/ZackHanson/eave-playbook/issues`), and included the
-  privacy-safe [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md).
-- **Checks:** Verified local Markdown links, playbook version header, 14-phase
-  heading alignment, `git diff --check`, commit, and remote push to `origin/main`.
+  GitHub repository `https://github.com/ZackHanson/eave-playbook`. Cleaned up
+  [README.md](README.md) for easier scanning (plain-language feature bullets,
+  concise quick-start steps, no em dashes), kept
+  [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) at Playbook version `2026-12-08.2`
+  (explicitly embedding the three user-experience principles and pointing
+  problem reporting to `https://github.com/ZackHanson/eave-playbook/issues`),
+  and included the privacy-safe
+  [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md).
+- **Checks:** Verified local Markdown links, zero em/en dashes in
+  [README.md](README.md), playbook version header, `git diff --check`, commit,
+  and remote push to `origin/main`.
 - **Next action:** Test-drive [SETUP-PLAYBOOK.md](SETUP-PLAYBOOK.md) in a fresh
   empty project folder and refine based on real setup runs.

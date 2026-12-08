@@ -1,25 +1,21 @@
-# eave-playbook
+# Eave Playbook
 
-Eave Playbook builds a system that transcribes your voice recordings locally on your
-computer, then optionally syncs the finished transcripts to the cloud of your choice.
+Automatically turn your voice recordings into private, AI-ready transcripts offline on your computer.
 
-This guide is for **you**, and the [Playbook](SETUP-PLAYBOOK.md) is for your AI agent.
+This guide is for **you**. The [setup playbook](SETUP-PLAYBOOK.md) is for your AI agent.
 
-## What you'll have
+## What you'll get
 
-1. **Hands-off local transcription** — Audio from your microphone or a drop-in folder is safely copied and transcribed offline on your computer, leaving originals untouched.
-2. **AI-ready transcripts with private voice ID** — Timestamped, speaker-labelled transcripts ready for downstream AI tools (and optional cloud sync), while raw audio and voice profiles never leave your machine.
-3. **Simple, low-maintenance controls** — One place to check status, see when it's safe to eject your microphone, add or review voices, and pause or resume anytime.
+- **Automatic offline transcription:** Plug in your microphone or drop audio into a folder. Eave copies and transcribes everything locally without touching your originals.
+- **Built for AI:** Clean, timestamped transcripts with speaker labels, ready for your AI tools to search and use.
+- **Private by default:** Raw audio and voice profiles stay on your computer. Optionally sync finished transcripts to the cloud of your choice.
+- **Simple controls:** One place to check status, see when it's safe to unplug your mic, manage voices, or pause anytime.
 
-## Start here
+## Get started
 
-1. Open Claude or your preferred coding agent. It needs to edit files and run
-   commands on your computer. A chat-only model can help you get that set up first.
-2. Paste the prompt below.
-3. Answer its big-picture questions and follow any setup or device steps it walks
-   you through. At the end, have it demonstrate Eave and show you how to use it.
-
-### Prompt to paste
+1. **Open a coding agent** (like Claude Code) that can edit files and run commands on your computer. *(Only have a chat app? Ask it to help you set one up first.)*
+2. **Paste the prompt below.**
+3. **Follow along.** Answer a few big-picture questions and any setup steps. When it's done, ask it to demo Eave and show you how to use it.
 
 ```text
 Read https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/SETUP-PLAYBOOK.md and set up a working Eave voice-transcript system for me. Create and organize the project folder yourself.
