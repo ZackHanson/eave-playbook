@@ -7,10 +7,9 @@ This guide is for **you**, and the [Playbook](SETUP-PLAYBOOK.md) is for your AI 
 
 ## What you'll have
 
-1. 
-2.
-3. 
-
+1. **Hands-off local transcription** — Audio from your microphone or a drop-in folder is safely copied and transcribed offline on your computer, leaving originals untouched.
+2. **AI-ready transcripts with private voice ID** — Timestamped, speaker-labelled transcripts ready for downstream AI tools (and optional cloud sync), while raw audio and voice profiles never leave your machine.
+3. **Simple, low-maintenance controls** — One place to check status, see when it's safe to eject your microphone, add or review voices, and pause or resume anytime.
 
 ## Start here
 
