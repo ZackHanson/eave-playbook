@@ -2,7 +2,7 @@
 
 Automatically turn your voice recordings into private, AI-ready transcripts offline on your computer.
 
-This guide is for **you**. The [agent playbook](AGENT-PLAYBOOK.md) is for your AI agent.
+This guide is for **You**. The [agent playbook](AGENT-PLAYBOOK.md) is for your AI agent.
 
 ## What you'll get
 
