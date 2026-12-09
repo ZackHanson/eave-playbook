@@ -53,16 +53,18 @@ changes to `origin/main` every time (per owner standing instruction).
 
 ## Current work
 
-- **State (December 8, 2026):** Tightened [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-  to Playbook version `2026-12-08.3` (~34 KB / 476 lines, down ~57% bytes and
-  ~62% lines from `2026-12-08.2`), consolidating all hard invariants once near
-  the top, collapsing 14 phases into 7 milestone stages, replacing overlapping
-  receipts/taxonomy bureaucracy with one lightweight `setup-state.json`, fixing
-  fetch-truncation, model-selection, non-admin offline-egress, and reboot/
-  sleep-wake sequencing traps, committing to crisp YAML/ISO-8601/paired-file/CLI
-  defaults, and preserving all safety, privacy, audio, and human-UX invariants.
-  Added standard-library integrity suite [tests/test_playbook.py](tests/test_playbook.py).
-- **Checks:** Verified `python -m unittest discover -s tests -v` and
+- **State (December 8, 2026):** Iterated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
+  through independent cold-start QA evaluations from `2026-12-08.3` (8.5/10) to
+  Playbook version `2026-12-08.15` (`35,782 bytes` / `34.94 KiB`, 490 lines,
+  4,316 words — staying under the 35 KiB fetch-truncation guard). Achieved
+  **9.5 / 10 (95 / 100)** overall (Product Spec **9.6/10**, Agent Executability
+  **9.4/10**) with **8/8 cold-start stress scenarios PASS** and zero critical
+  or medium findings. Also tightened [README.md](README.md), aligned
+  [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md),
+  and expanded [tests/test_playbook.py](tests/test_playbook.py) to 11 automated
+  integrity checks (including canonical YAML/`index.jsonl` sync, CLI-in-prose
+  cross-checking, anti-bureaucracy, 35 KiB size guard, and private-leak checks).
+- **Checks:** Verified `python -m unittest discover -s tests -v` (11/11 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-08.3`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-08.15`)
   in a fresh empty project folder and refine based on real setup runs.

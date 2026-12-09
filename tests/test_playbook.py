@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -80,7 +81,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             35 * 1024,
             f"AGENT-PLAYBOOK.md should stay under 35 KiB to avoid fetch truncation (got {lf_bytes} bytes)",
         )
-        self.assertIn("Download this raw file locally before reading", playbook)
+        self.assertIn("Download this raw file to a temporary local file", playbook)
 
     def test_sequential_numbered_phases_done_when_and_section_refs(self) -> None:
         playbook = _read_text(PLAYBOOK_PATH)
@@ -104,8 +105,6 @@ class PlaybookIntegrityTests(unittest.TestCase):
                 )
 
         valid_sections = set(expected)
-        # Check single references ("section N"), ranges ("sections N-M" / "sections N–M"),
-        # and pairs ("sections N and M").
         for m in re.finditer(r"\bsection\s+(\d+)\b", prose, flags=re.IGNORECASE):
             num = int(m.group(1))
             self.assertIn(num, valid_sections, f"Invalid section reference: {m.group(0)}")
@@ -122,6 +121,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
 
         template_fields = re.findall(r"^\*\*([^*\n]+?):\*\*", template, flags=re.MULTILINE)
         self.assertTrue(template_fields, "Expected bold field labels in problem_report.md")
+        self.assertNotIn("digest", template.lower(), "Removed SHA-256 digest should not linger in issue template")
 
         report_blocks = re.findall(
             r"```text\s*\n(Title:.*?)```",
@@ -142,10 +142,84 @@ class PlaybookIntegrityTests(unittest.TestCase):
         )
         self.assertIn("https://github.com/ZackHanson/eave-playbook/issues", playbook)
 
-    def test_crisp_defaults_and_required_anchors(self) -> None:
+    def test_canonical_yaml_and_index_jsonl_examples_match(self) -> None:
         playbook = _read_text(PLAYBOOK_PATH)
-        self.assertNotIn("YAML or TOML", playbook)
-        self.assertNotIn("```powershell", playbook)
+        md_blocks = re.findall(r"```markdown\s*\n(.*?)```", playbook, flags=re.DOTALL)
+        self.assertEqual(len(md_blocks), 1, "Expected one canonical Markdown transcript example")
+        transcript = md_blocks[0]
+
+        fm_match = re.match(r"^---\n(.*?)\n---\n", transcript, flags=re.DOTALL)
+        self.assertIsNotNone(fm_match, "Canonical transcript example must start with YAML frontmatter")
+        frontmatter = fm_match.group(1)
+
+        for required_key in (
+            "schema_version:",
+            "recording_id:",
+            "status: unreviewed",
+            "captured_at_local:",
+            "captured_at_utc:",
+            "date_source:",
+            "duration_seconds:",
+            "language:",
+            "local_audio_ref:",
+            "source_files:",
+            "speakers:",
+            "pipeline:",
+            "embedder:",
+            "quality_flags:",
+        ):
+            with self.subTest(frontmatter_key=required_key):
+                self.assertIn(required_key, frontmatter)
+
+        json_blocks = re.findall(r"```json\s*\n(.*?)```", playbook, flags=re.DOTALL)
+        self.assertEqual(len(json_blocks), 1, "Expected one index.jsonl example block")
+        entry = json.loads(json_blocks[0].strip())
+        self.assertIn(f'recording_id: {entry["recording_id"]}', frontmatter)
+        self.assertEqual(entry["status"], "unreviewed")
+        self.assertIn(f'captured_at_local: "{entry["captured_at_local"]}"', frontmatter)
+        self.assertRegex(entry["captured_at_local"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
+        self.assertIn(f'date_source: {entry["date_source"]}', frontmatter)
+        self.assertIn(f'duration_seconds: {entry["duration_seconds"]}', frontmatter)
+        self.assertIn("partial_unmatched_speakers", entry["quality_flags"])
+        self.assertIn("partial_unmatched_speakers", frontmatter)
+        self.assertIn("[overlap]", transcript)
+        self.assertIn(entry["recording_id"][:12], entry["path"])
+
+    def test_cli_commands_in_prose_exist_in_cli_block(self) -> None:
+        playbook = _read_text(PLAYBOOK_PATH)
+        cli_blocks = re.findall(r"```text\s*\n(eave setup.*?)```", playbook, flags=re.DOTALL)
+        self.assertEqual(len(cli_blocks), 1, "Expected one CLI summary block in Section 6")
+
+        defined_cmds = {
+            m.group(1)
+            for m in re.finditer(r"^eave\s+([a-z][a-z0-9-]*)\b", cli_blocks[0], flags=re.MULTILINE)
+        }
+        self.assertIn("start", defined_cmds)
+        self.assertIn("report-problem", defined_cmds)
+        self.assertIn("uninstall", defined_cmds)
+
+        prose = _strip_code_blocks(playbook)
+        referenced_cmds = {
+            m.group(1)
+            for m in re.finditer(r"`eave\s+([a-z][a-z0-9-]*)\b", prose)
+        }
+        missing = sorted(referenced_cmds - defined_cmds)
+        self.assertEqual(missing, [], f"CLI commands referenced in prose missing from CLI block: {missing}")
+
+    def test_crisp_defaults_and_no_removed_bureaucracy(self) -> None:
+        playbook = _read_text(PLAYBOOK_PATH)
+        for forbidden in (
+            "YAML or TOML",
+            "```powershell",
+            "setup receipt",
+            "activation manifest",
+            "owner_local",
+            "tabletop",
+            ".github/ISSUE_TEMPLATE/problem_report.md",
+        ):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, playbook)
+
         for anchor in (
             "setup-state.json",
             "status: unreviewed",
@@ -154,6 +228,12 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "127.0.0.1",
             "eave report-problem",
             "eave uninstall",
+            "System.Speech",
+            "sherpa-onnx",
+            "connect_ex",
+            "getaddrinfo",
+            "completed_stages",
+            "RUNBOOK.md",
         ):
             with self.subTest(anchor=anchor):
                 self.assertIn(anchor, playbook)

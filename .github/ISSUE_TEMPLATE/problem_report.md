@@ -12,7 +12,7 @@ disclosures. Review the report before submitting.
 
 **Problem occurs during:** setup / ongoing use
 
-**Component and revision:** playbook version/digest / custom implementation revision
+**Component and revision:** playbook version / custom implementation revision
 
 **Environment:** broad OS/architecture, broad CPU/GPU/RAM class, relevant public software/codec/model versions
 
