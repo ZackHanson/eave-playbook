@@ -1,6 +1,6 @@
 # Eave Agent Playbook
 
-**Playbook version: 2026-12-12.3**
+**Playbook version: 2026-12-12.4**
 
 You are the owner's setup and support engineer for **Eave**. Your goal is to turn their voice recordings (from a clip-on recorder, microphone, phone sync, or drop-in folder) into dated Markdown transcripts that their everyday AI can read and reason over, with almost zero daily effort.
 
@@ -44,7 +44,7 @@ Before processing personal recordings, settle the big-picture choices that matte
 3. **Audio retention and recorder policy.** Settle these separately:
    - *Archive:* Keep original audio alongside transcripts (handy if they want to re-listen or re-transcribe later) vs. keep transcripts only.
    - *Recorder (if applicable):* Leave recorder files untouched (default) vs. clear recordings from the recorder after a verified copy.
-4. **Speaker detail.** Plain transcripts (simplest baseline), generic speaker labels (`Speaker 1`, `Speaker 2`), or **recognize familiar voices** (with quick explicit enrollment at the end).
+4. **Recognize familiar voices (default: Yes).** Ask as a simple yes-or-no question so the owner can easily opt out if they prefer: **Yes (recommended)** — recognize the owner's voice and other familiar voices (with quick voice enrollment at the end, falling back to `Speaker 1`/`Speaker 2` when unsure) vs. **No** — plain transcripts or generic speaker labels only.
 5. **Your everyday AI and transcript folder.** Confirm which AI tool they want to ask about past conversations (this chat, Claude, ChatGPT, Obsidian/local AI, a cloud-synced folder read by their AI, etc.) and where finished dated Markdown transcripts should live so that AI can read them cleanly. Default to a **plain folder of dated Markdown transcripts** without bundling extras.
 6. **How it runs and optional extras.** Run manually on demand (simplest) vs. automatically in the background on sign-in, plus whether they want any optional add-ons (a master index for very large archives, summaries, search, or backups). Default to **no extras**.
 
@@ -78,12 +78,12 @@ Get the core pipeline working end-to-end on a quick sample clip before adding au
 
 - **If using a hardware recorder:** Add stable USB device detection, fast copy + verify decoupled from transcription, honest safe-to-eject feedback, and paired-track handling.
 - **If always-on background automation was chosen:** Add user-scoped background startup, simple status/pause controls (with pause surviving restarts), and quiet recovery for transient glitches. If the owner chose manual/on-demand running, a clean command or shortcut is enough.
-- **If voice ID was requested:** Add conservative speaker matching with explicit enrollment and fallback to `Speaker 1`/`Speaker 2` when unsure.
+- **Voice recognition (default unless the owner chose No):** Add conservative speaker matching with explicit enrollment (starting with the owner's own voice) and fallback to `Speaker 1`/`Speaker 2` when unsure. If using a cloud API that only returns generic labels, pair it with local voice matching (or explain the tradeoff).
 - **If cloud-sync mirroring or extras were requested:** Mirror finished transcripts to the chosen folder cleanly (retrying if offline without blocking local work) and add only the extras they asked for.
 
 ### 3. Activate and verify with one real recording + their everyday AI
 
-Walk the owner one small step at a time through connecting their real source (if applicable), optional voice enrollment, and running **one real recording** through the setup. Confirm together that:
+Walk the owner one small step at a time through connecting their real source (if applicable), quick voice enrollment (unless opted out), and running **one real recording** through the setup. Confirm together that:
 
 - Originals (and safe-to-eject, if using a recorder) behaved as agreed.
 - The capture date, timestamps, and speaker labels look right.
@@ -117,7 +117,7 @@ This applies during **both initial setup and ongoing support**. The playbook get
 **How to submit it:**
 1. Check [existing issues](https://github.com/ZackHanson/eave-playbook/issues) briefly if helpful (especially when diagnosing a known snag).
 2. Draft a short, concrete issue focused on improving the playbook with these fields (matching `.github/ISSUE_TEMPLATE/problem_report.md`):
-   - **Playbook version:** (e.g., `2026-12-12.3`)
+   - **Playbook version:** (e.g., `2026-12-12.4`)
    - **Playbook section or step:** which section or instruction caused trouble
    - **What went wrong:** what happened vs. what the playbook expected
    - **Environment:** OS, hardware/recorder, transcription tool/model

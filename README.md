@@ -8,7 +8,7 @@ This page is for **you**. The [agent playbook](AGENT-PLAYBOOK.md) is for your co
 
 - **You stay in charge of the big decisions:** Your agent asks a few clear questions about your routine, audio source, transcription style, and everyday AI without quizzing you on technical details.
 - **Your agent sets everything up:** It inspects your computer first, installs any missing tools or models, builds the workflow, and verifies one real recording with your everyday AI.
-- **Flexible setup for how you work:** Choose fast cloud transcription or free offline local models, a simple manual drop-in folder or automatic hardware recorder intake, and plain dated Markdown transcripts or optional extras like speaker labels and background automation.
+- **Flexible setup for how you work:** Choose fast cloud transcription or free offline local models, a simple manual drop-in folder or automatic hardware recorder intake, and familiar voice recognition (on by default, with a quick yes/no opt-out) plus optional background automation.
 - **Playbook improves as people use it:** If your agent hits a confusing instruction, broken tool, or recorder quirk while following the playbook, it drafts a short issue back to this repo (with your OK) so the playbook keeps getting better.
 
 ## Get started

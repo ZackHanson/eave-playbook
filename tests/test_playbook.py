@@ -116,6 +116,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "everyday AI",
             "RUNBOOK.md",
             "Basic safety defaults",
+            "Recognize familiar voices (default: Yes)",
             "Real-world gotchas (when relevant)",
             "Send playbook issues back to the repo",
             "gh issue create",

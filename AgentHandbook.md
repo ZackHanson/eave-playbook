@@ -53,15 +53,14 @@ checks, and whitespace). After verification, commit and push changes to
 
 ## Current work
 
-- **State (December 12, 2026):** Consolidated back to a single self-contained
-  [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.3`) by removing
-  `FIELD-GUIDE.md` and folding the key real-world gotchas (32-bit float WAVs,
-  paired vs. `TX1`/`TX2` files, USB volume identity & safe-to-eject, local ASR
-  silence hallucinations, capture dates & OneDrive/iCloud sync folders, and
-  conservative voice ID) directly into the playbook. Updated
+- **State (December 12, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
+  to `2026-12-12.4` (single self-contained playbook, `FIELD-GUIDE.md` removed)
+  so **Recognize familiar voices** is the recommended default presented as a
+  simple yes/no choice (including a note to pair cloud APIs with local voice
+  matching when needed), with key real-world gotchas folded inline. Updated
   [README.md](README.md) and [tests/test_playbook.py](tests/test_playbook.py)
   to match.
 - **Checks:** Verified `python -m unittest discover -s tests -v` (8/8 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.3`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.4`)
   in a fresh empty project folder and refine based on real setup runs.
