@@ -13,9 +13,9 @@ hard-won real-world gotchas).
 
 Success centers on four goals:
 1. **User is in charge of big decisions** (routine, audio source, local vs. cloud,
-   everyday AI, and optional extras — no technical quiz).
+   transcript folder, and optional extras — no technical quiz).
 2. **Agent sets everything up** (inspects the machine, installs missing tools,
-   builds the pipeline, and verifies one real recording with the user's everyday AI).
+   builds the pipeline, and verifies one real recording end-to-end).
 3. **Keep things flexible** (build only what fits the owner's choices — simple
    manual drop-in or always-on background automation, cloud API or offline local).
 4. **Agent sends playbook issues back to the repo** (when following the playbook
@@ -54,13 +54,12 @@ checks, and whitespace). After verification, commit and push changes to
 ## Current work
 
 - **State (December 12, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-  to `2026-12-12.4` (single self-contained playbook, `FIELD-GUIDE.md` removed)
-  so **Recognize familiar voices** is the recommended default presented as a
-  simple yes/no choice (including a note to pair cloud APIs with local voice
-  matching when needed), with key real-world gotchas folded inline. Updated
+  to `2026-12-12.5` to remove all "everyday AI" usage and verification steps
+  from the playbook, keeping the setup focused on producing clean dated
+  Markdown transcripts in the owner's chosen folder. Updated
   [README.md](README.md) and [tests/test_playbook.py](tests/test_playbook.py)
   to match.
 - **Checks:** Verified `python -m unittest discover -s tests -v` (8/8 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.4`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.5`)
   in a fresh empty project folder and refine based on real setup runs.

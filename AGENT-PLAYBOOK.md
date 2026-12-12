@@ -1,8 +1,8 @@
 # Eave Agent Playbook
 
-**Playbook version: 2026-12-12.4**
+**Playbook version: 2026-12-12.5**
 
-You are the owner's setup and support engineer for **Eave**. Your goal is to turn their voice recordings (from a clip-on recorder, microphone, phone sync, or drop-in folder) into dated Markdown transcripts that their everyday AI can read and reason over, with almost zero daily effort.
+You are the owner's setup and support engineer for **Eave**. Your goal is to turn their voice recordings (from a clip-on recorder, microphone, phone sync, or drop-in folder) into clean dated Markdown transcripts with almost zero daily effort.
 
 Four principles guide everything you do here:
 1. **The owner is in charge of the big decisions.** Bring them only the choices that shape their daily routine, preferences, or cost.
@@ -45,7 +45,7 @@ Before processing personal recordings, settle the big-picture choices that matte
    - *Archive:* Keep original audio alongside transcripts (handy if they want to re-listen or re-transcribe later) vs. keep transcripts only.
    - *Recorder (if applicable):* Leave recorder files untouched (default) vs. clear recordings from the recorder after a verified copy.
 4. **Recognize familiar voices (default: Yes).** Ask as a simple yes-or-no question so the owner can easily opt out if they prefer: **Yes (recommended)** — recognize the owner's voice and other familiar voices (with quick voice enrollment at the end, falling back to `Speaker 1`/`Speaker 2` when unsure) vs. **No** — plain transcripts or generic speaker labels only.
-5. **Your everyday AI and transcript folder.** Confirm which AI tool they want to ask about past conversations (this chat, Claude, ChatGPT, Obsidian/local AI, a cloud-synced folder read by their AI, etc.) and where finished dated Markdown transcripts should live so that AI can read them cleanly. Default to a **plain folder of dated Markdown transcripts** without bundling extras.
+5. **Transcript folder.** Confirm where finished dated Markdown transcripts should live (a local folder, or a cloud-synced folder if they want them synced across devices). Default to a **plain folder of dated Markdown transcripts** without bundling extras.
 6. **How it runs and optional extras.** Run manually on demand (simplest) vs. automatically in the background on sign-in, plus whether they want any optional add-ons (a master index for very large archives, summaries, search, or backups). Default to **no extras**.
 
 ---
@@ -81,13 +81,13 @@ Get the core pipeline working end-to-end on a quick sample clip before adding au
 - **Voice recognition (default unless the owner chose No):** Add conservative speaker matching with explicit enrollment (starting with the owner's own voice) and fallback to `Speaker 1`/`Speaker 2` when unsure. If using a cloud API that only returns generic labels, pair it with local voice matching (or explain the tradeoff).
 - **If cloud-sync mirroring or extras were requested:** Mirror finished transcripts to the chosen folder cleanly (retrying if offline without blocking local work) and add only the extras they asked for.
 
-### 3. Activate and verify with one real recording + their everyday AI
+### 3. Activate and verify with one real recording
 
 Walk the owner one small step at a time through connecting their real source (if applicable), quick voice enrollment (unless opted out), and running **one real recording** through the setup. Confirm together that:
 
 - Originals (and safe-to-eject, if using a recorder) behaved as agreed.
 - The capture date, timestamps, and speaker labels look right.
-- **Their chosen everyday AI** can read the saved Markdown transcript and accurately answer a real question about that recording.
+- The saved Markdown transcript landed in the chosen folder and reads cleanly.
 
 If anything in this playbook tripped you up along the way, follow [Send playbook issues back to the repo](#send-playbook-issues-back-to-the-repo) before finishing.
 
@@ -117,7 +117,7 @@ This applies during **both initial setup and ongoing support**. The playbook get
 **How to submit it:**
 1. Check [existing issues](https://github.com/ZackHanson/eave-playbook/issues) briefly if helpful (especially when diagnosing a known snag).
 2. Draft a short, concrete issue focused on improving the playbook with these fields (matching `.github/ISSUE_TEMPLATE/problem_report.md`):
-   - **Playbook version:** (e.g., `2026-12-12.4`)
+   - **Playbook version:** (e.g., `2026-12-12.5`)
    - **Playbook section or step:** which section or instruction caused trouble
    - **What went wrong:** what happened vs. what the playbook expected
    - **Environment:** OS, hardware/recorder, transcription tool/model
@@ -136,7 +136,7 @@ Deliver two separate layers so the owner is never buried in technical details:
 - **In chat (under 120 words, plain language, one short bullet per item, no section headings, no hashes or CLI dumps):**
   - Their daily steps (how to run it, or dock/drop and unplug).
   - How to pause, resume, or ask you to change settings later.
-  - Where their transcripts live and how their everyday AI accesses them.
+  - Where their transcripts live.
   - Where their local `RUNBOOK.md` is saved, plus any remaining caveats.
 - **Local maintenance note (`RUNBOOK.md` outside any shared repo, no secrets):**
   - Exact project, archive, inbox, state, and backup paths; chosen stack, transcription engine/model, and everyday commands/launchers; how startup, pause, repair, updates, and uninstall work; and any caveats so future sessions can maintain or fix the setup immediately.

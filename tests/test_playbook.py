@@ -91,6 +91,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
         self.assertIn("(AGENT-PLAYBOOK.md)", readme)
         self.assertIn(PLAYBOOK_RAW_URL, readme)
         self.assertNotIn("FIELD-GUIDE.md", readme)
+        self.assertNotIn("everyday ai", readme.lower())
         self.assertNotIn("\u2014", readme, "README.md must not contain em dashes")
         self.assertNotIn("\u2013", readme, "README.md must not contain en dashes")
 
@@ -113,7 +114,6 @@ class PlaybookIntegrityTests(unittest.TestCase):
         for required in (
             "choice cards",
             "under 120 words",
-            "everyday AI",
             "RUNBOOK.md",
             "Basic safety defaults",
             "Recognize familiar voices (default: Yes)",
@@ -124,6 +124,8 @@ class PlaybookIntegrityTests(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, playbook)
+
+        self.assertNotIn("everyday ai", playbook.lower())
 
         for removed_ceremony in (
             "FIELD-GUIDE.md",
