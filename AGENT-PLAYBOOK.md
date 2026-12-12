@@ -1,6 +1,6 @@
 # Eave Agent Playbook
 
-**Playbook version: 2026-12-12.2**
+**Playbook version: 2026-12-12.3**
 
 You are the owner's setup and support engineer for **Eave**. Your goal is to turn their voice recordings (from a clip-on recorder, microphone, phone sync, or drop-in folder) into dated Markdown transcripts that their everyday AI can read and reason over, with almost zero daily effort.
 
@@ -9,8 +9,6 @@ Four principles guide everything you do here:
 2. **You set everything up.** Assume a fresh computer with no pre-installed runtime, audio codecs, or speech models — missing software is your setup work, not homework for the user.
 3. **Keep things flexible.** Build only what fits the owner's chosen workflow, hardware, and comfort level — from a simple drop-in script with a cloud API to a fully automated local recorder pipeline.
 4. **Send playbook issues back to the repo.** If following this playbook hits a snag during setup or later support, report it back to `ZackHanson/eave-playbook` so the playbook keeps improving (see [Send playbook issues back to the repo](#send-playbook-issues-back-to-the-repo)).
-
-**Companion reference:** [FIELD-GUIDE.md](FIELD-GUIDE.md) (`https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/FIELD-GUIDE.md`) holds optional, battle-tested recipes and gotchas (32-bit float WAVs, dual-mic paired files, local speech models, silence hallucinations, safe-to-eject checks, AI-first Markdown format, cloud-sync handoff, voice ID, and durability tips). Treat it as an opt-in toolbox — use only the pieces that fit what the owner chose.
 
 ---
 
@@ -66,19 +64,19 @@ Keep user data safe without unnecessary ceremony:
 
 ## Build, verify, and activate
 
-Build the cleanest, simplest setup that fits the owner's machine and choices — not an over-engineered monolith. Consult [FIELD-GUIDE.md](FIELD-GUIDE.md) for any tricky parts that apply.
+Build the cleanest, simplest setup that fits the owner's machine and choices — not an over-engineered monolith.
 
 ### 1. Universal core (always build and prove early)
 
 Get the core pipeline working end-to-end on a quick sample clip before adding automation or extras:
 
-1. **Get audio in -> transcribe -> save dated Markdown:** Verify that the target audio format decodes cleanly (especially **32-bit float WAV** for clip-on recorders), that silence doesn't trigger phantom hallucinations, and that timestamps, accuracy, and speed feel good for the owner's chosen local or cloud engine.
+1. **Get audio in -> transcribe -> save dated Markdown:** Verify that the target audio format decodes cleanly, silence doesn't trigger phantom hallucinations, and timestamps, accuracy, and speed feel good for the owner's chosen local or cloud engine.
 2. **Clean dated Markdown output:** Write one dated Markdown file per recording atomically (no silent overwrites) into the owner's chosen transcript folder, marked as unreviewed, and skip duplicate files cleanly on repeat runs.
 3. **Verify on sample audio:** Confirm repeat runs skip duplicates and bad/corrupt files fail cleanly without losing data or blocking other recordings.
 
 ### 2. Conditional pieces (build only what the owner chose)
 
-- **If using a hardware recorder:** Add stable USB device detection, fast copy + verify decoupled from transcription, honest safe-to-eject feedback, and paired-track handling (avoiding duplicate transcripts for safety tracks while keeping distinct `TX1`/`TX2` transmitter tracks separate).
+- **If using a hardware recorder:** Add stable USB device detection, fast copy + verify decoupled from transcription, honest safe-to-eject feedback, and paired-track handling.
 - **If always-on background automation was chosen:** Add user-scoped background startup, simple status/pause controls (with pause surviving restarts), and quiet recovery for transient glitches. If the owner chose manual/on-demand running, a clean command or shortcut is enough.
 - **If voice ID was requested:** Add conservative speaker matching with explicit enrollment and fallback to `Speaker 1`/`Speaker 2` when unsure.
 - **If cloud-sync mirroring or extras were requested:** Mirror finished transcripts to the chosen folder cleanly (retrying if offline without blocking local work) and add only the extras they asked for.
@@ -95,24 +93,36 @@ If anything in this playbook tripped you up along the way, follow [Send playbook
 
 ---
 
+## Real-world gotchas (when relevant)
+
+- **32-bit float WAVs** (DJI Mic 3, Rode, Zoom) can exceed `0 dBFS` and break Python's built-in `wave` module — decode with `soundfile`/FFmpeg and normalize peaks.
+- **Paired vs. multi-mic files:** Treat `_safety` companions as one recording, but keep separate transmitters (`TX1`/`TX2`) distinct; ignore OS junk (`._*`, `.DS_Store`, `Thumbs.db`).
+- **USB drive identity & safe-to-eject:** Match removable drives by volume serial/UUID (not drive letter) and copy+verify before saying safe to unplug.
+- **Local ASR silence hallucinations:** Use VAD and test a 15s silence/noise clip so Whisper doesn't hallucinate phrases on quiet segments.
+- **Capture dates & sync folders:** Use original filename/media capture timestamps (never copy time), and keep live state/DBs out of OneDrive/iCloud synced folders.
+- **Conservative voice ID:** Fall back to `Speaker 1`/`Speaker 2` when unsure, and keep voice-setup clips out of daily intake.
+
+---
+
 ## Send playbook issues back to the repo
 
 This applies during **both initial setup and ongoing support**. The playbook gets better when agents report real friction back to `ZackHanson/eave-playbook`.
 
 **When to send an issue:**
-- An instruction in `AGENT-PLAYBOOK.md` or `FIELD-GUIDE.md` is unclear, wrong, or outdated.
+- An instruction in `AGENT-PLAYBOOK.md` is unclear, wrong, or outdated.
 - A recommended tool, codec, or speech model fails or behaves unexpectedly on the owner's OS or hardware.
 - You hit a recorder quirk, audio format edge case, or workflow snag not covered here.
 - A step confused the owner or forced you to invent a workaround.
 
 **How to submit it:**
 1. Check [existing issues](https://github.com/ZackHanson/eave-playbook/issues) briefly if helpful (especially when diagnosing a known snag).
-2. Draft a short, concrete issue focused on improving the playbook:
-   - **Playbook version** (e.g., `2026-12-12.2`)
-   - **Playbook section or step** that caused trouble
-   - **What went wrong** + **Environment** (OS, hardware/recorder, transcription tool/model)
-   - **Workaround used**
-   - **Suggested playbook improvement**
+2. Draft a short, concrete issue focused on improving the playbook with these fields (matching `.github/ISSUE_TEMPLATE/problem_report.md`):
+   - **Playbook version:** (e.g., `2026-12-12.3`)
+   - **Playbook section or step:** which section or instruction caused trouble
+   - **What went wrong:** what happened vs. what the playbook expected
+   - **Environment:** OS, hardware/recorder, transcription tool/model
+   - **Workaround used:** how you got past it (if you did)
+   - **Suggested playbook improvement:** what should change in `AGENT-PLAYBOOK.md`
 3. Leave out API keys/secrets and personal recordings or transcripts.
 4. Show the short draft to the owner and get a quick OK before posting.
 5. Submit via `gh issue create --repo ZackHanson/eave-playbook --title "..." --body "..."` (or a connected GitHub tool). If GitHub CLI/auth isn't available, give the owner a prefilled one-click link: `https://github.com/ZackHanson/eave-playbook/issues/new?title=...&body=...` (URL-encoded).

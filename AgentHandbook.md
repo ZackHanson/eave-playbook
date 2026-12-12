@@ -7,12 +7,9 @@ Read the shared workflow handbook at
 
 Owner: Zack. This is the documentation-only setup-playbook repository for Eave,
 a clean-slate successor to `eave-bo`. [README.md](README.md) is the human
-starting point; [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) is the lean, goal-driven
-agent playbook; and [FIELD-GUIDE.md](FIELD-GUIDE.md) is the companion cookbook
-of optional engineering recipes and real-world gotchas (32-bit float WAVs,
-dual-mic paired files, local and cloud transcription options, silence
-hallucinations, safe-to-eject checks, AI-first Markdown frontmatter, conservative
-voice ID, cloud-sync handoff, and durability tips).
+starting point, and [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) is the single,
+self-contained, goal-driven agent playbook (including a concise list of
+hard-won real-world gotchas).
 
 Success centers on four goals:
 1. **User is in charge of big decisions** (routine, audio source, local vs. cloud,
@@ -50,23 +47,21 @@ Success centers on four goals:
 For documentation changes, run `python -m unittest discover -s tests -v` and
 `git diff --check` (covering local Markdown links, playbook version discipline—
 bump `Playbook version` in [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) whenever
-changing instructions—playbook size guard, field-guide TOC/example/issue-template
-sync, private-leak checks, and whitespace). After verification, commit and push
-changes to `origin/main` every time (per owner standing instruction).
+changing instructions—playbook size guard, issue-template sync, private-leak
+checks, and whitespace). After verification, commit and push changes to
+`origin/main` every time (per owner standing instruction).
 
 ## Current work
 
-- **State (December 12, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-  to `2026-12-12.2` and refreshed [FIELD-GUIDE.md](FIELD-GUIDE.md),
-  [.github/ISSUE_TEMPLATE/problem_report.md](.github/ISSUE_TEMPLATE/problem_report.md),
-  [README.md](README.md), and [tests/test_playbook.py](tests/test_playbook.py).
-  Dialed back heavy privacy/security ceremony (neutral local-vs-cloud choice,
-  concise basic safety defaults, dropped egress-proxy/ACL/CSRF/chat-redaction
-  rules), separated the universal core from conditional pieces for greater
-  flexibility, and promoted reporting playbook issues back to
-  `ZackHanson/eave-playbook` into a first-class pillar for both setup and
-  ongoing support.
-- **Checks:** Verified `python -m unittest discover -s tests -v` (9/9 OK) and
+- **State (December 12, 2026):** Consolidated back to a single self-contained
+  [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.3`) by removing
+  `FIELD-GUIDE.md` and folding the key real-world gotchas (32-bit float WAVs,
+  paired vs. `TX1`/`TX2` files, USB volume identity & safe-to-eject, local ASR
+  silence hallucinations, capture dates & OneDrive/iCloud sync folders, and
+  conservative voice ID) directly into the playbook. Updated
+  [README.md](README.md) and [tests/test_playbook.py](tests/test_playbook.py)
+  to match.
+- **Checks:** Verified `python -m unittest discover -s tests -v` (8/8 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.2`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.3`)
   in a fresh empty project folder and refine based on real setup runs.

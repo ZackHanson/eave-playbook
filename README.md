@@ -2,7 +2,7 @@
 
 Turn voice recordings from your microphone, recorder, or drop-in folder into dated Markdown transcripts your everyday AI can read and search automatically.
 
-This page is for **you**. The [agent playbook](AGENT-PLAYBOOK.md) (and its companion [field guide](FIELD-GUIDE.md)) are for your coding agent.
+This page is for **you**. The [agent playbook](AGENT-PLAYBOOK.md) is for your coding agent.
 
 ## What you'll get
 
