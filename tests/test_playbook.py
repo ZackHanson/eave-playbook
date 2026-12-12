@@ -10,11 +10,13 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 README_PATH = REPO_ROOT / "README.md"
 PLAYBOOK_PATH = REPO_ROOT / "AGENT-PLAYBOOK.md"
+FIELD_GUIDE_PATH = REPO_ROOT / "FIELD-GUIDE.md"
 ISSUE_TEMPLATE_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "problem_report.md"
 
 PUBLIC_DOCS = [
     README_PATH,
     PLAYBOOK_PATH,
+    FIELD_GUIDE_PATH,
     ISSUE_TEMPLATE_PATH,
 ]
 
@@ -23,6 +25,13 @@ ALL_DOCS = [
     REPO_ROOT / "AGENTS.md",
     REPO_ROOT / "AgentHandbook.md",
 ]
+
+PLAYBOOK_RAW_URL = (
+    "https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md"
+)
+FIELD_GUIDE_RAW_URL = (
+    "https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/FIELD-GUIDE.md"
+)
 
 
 def _read_text(path: Path) -> str:
@@ -33,41 +42,61 @@ def _strip_code_blocks(text: str) -> str:
     return re.sub(r"```.*?```", "", text, flags=re.DOTALL)
 
 
+def _github_slug(heading: str) -> str:
+    slug = heading.strip().lower()
+    slug = re.sub(r"[^\w\s-]", "", slug)
+    slug = re.sub(r"\s+", "-", slug)
+    return slug
+
+
+def _heading_slugs(markdown: str) -> set[str]:
+    prose = _strip_code_blocks(markdown)
+    return {
+        _github_slug(m.group(1))
+        for m in re.finditer(r"^#{1,6}\s+(.+?)\s*$", prose, flags=re.MULTILINE)
+    }
+
+
 class PlaybookIntegrityTests(unittest.TestCase):
     def test_required_files_exist(self) -> None:
         for path in ALL_DOCS:
             with self.subTest(path=path.relative_to(REPO_ROOT).as_posix()):
                 self.assertTrue(path.is_file(), f"Missing required file: {path}")
 
-    def test_local_markdown_links_resolve(self) -> None:
+    def test_local_markdown_links_and_anchors_resolve(self) -> None:
         link_pattern = re.compile(r"!?\[[^\]]+\]\(([^)]+)\)")
+        slug_cache: dict[Path, set[str]] = {}
         for doc in ALL_DOCS:
             content = _strip_code_blocks(_read_text(doc))
             for match in link_pattern.finditer(content):
                 raw_target = match.group(1).strip()
-                if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                if raw_target.startswith(("http://", "https://", "mailto:")):
                     continue
-                target_path = raw_target.split("#", 1)[0].strip()
-                if not target_path:
-                    continue
-                resolved = (doc.parent / target_path).resolve()
+                path_part, _, anchor = raw_target.partition("#")
+                resolved = doc.resolve() if not path_part else (doc.parent / path_part).resolve()
                 with self.subTest(doc=doc.name, target=raw_target):
                     self.assertTrue(
                         resolved.exists(),
                         f"Broken local link '{raw_target}' in {doc.name}",
                     )
+                    if anchor and resolved.suffix.lower() == ".md":
+                        if resolved not in slug_cache:
+                            slug_cache[resolved] = _heading_slugs(_read_text(resolved))
+                        self.assertIn(
+                            anchor,
+                            slug_cache[resolved],
+                            f"Broken anchor '#{anchor}' targeting {resolved.name} from {doc.name}",
+                        )
 
-    def test_readme_links_playbook_and_has_no_em_or_en_dashes(self) -> None:
+    def test_readme_links_and_has_no_em_or_en_dashes(self) -> None:
         readme = _read_text(README_PATH)
         self.assertIn("(AGENT-PLAYBOOK.md)", readme)
-        self.assertIn(
-            "https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md",
-            readme,
-        )
+        self.assertIn("(FIELD-GUIDE.md)", readme)
+        self.assertIn(PLAYBOOK_RAW_URL, readme)
         self.assertNotIn("\u2014", readme, "README.md must not contain em dashes")
         self.assertNotIn("\u2013", readme, "README.md must not contain en dashes")
 
-    def test_playbook_version_header_and_size_guard(self) -> None:
+    def test_playbook_version_lean_size_and_core_pillars(self) -> None:
         playbook = _read_text(PLAYBOOK_PATH)
         match = re.search(
             r"^\*\*Playbook version:\s*(\d{4}-\d{2}-\d{2}\.\d+)\*\*$",
@@ -75,77 +104,71 @@ class PlaybookIntegrityTests(unittest.TestCase):
             flags=re.MULTILINE,
         )
         self.assertIsNotNone(match, "Valid '**Playbook version: YYYY-MM-DD.N**' header required")
+
         lf_bytes = len(playbook.replace("\r\n", "\n").encode("utf-8"))
         self.assertLessEqual(
             lf_bytes,
-            35 * 1024,
-            f"AGENT-PLAYBOOK.md should stay under 35 KiB to avoid fetch truncation (got {lf_bytes} bytes)",
+            14 * 1024,
+            f"AGENT-PLAYBOOK.md should stay lean (<= 14 KiB) to avoid bloat/truncation (got {lf_bytes} bytes)",
         )
-        self.assertIn("Download this raw file to a temporary local file", playbook)
 
-    def test_sequential_numbered_phases_done_when_and_section_refs(self) -> None:
-        playbook = _read_text(PLAYBOOK_PATH)
-        prose = _strip_code_blocks(playbook)
-        phase_matches = list(re.finditer(r"^##\s+(\d+)\.\s+.+$", prose, flags=re.MULTILINE))
-        self.assertGreaterEqual(len(phase_matches), 6, "Expected numbered phases in AGENT-PLAYBOOK.md")
+        for required in (
+            "(FIELD-GUIDE.md)",
+            FIELD_GUIDE_RAW_URL,
+            "choice cards",
+            "under 120 words",
+            "everyday AI",
+            "RUNBOOK.md",
+            "setup-finding",
+            "https://github.com/ZackHanson/eave-playbook/issues",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, playbook)
 
-        numbers = [int(m.group(1)) for m in phase_matches]
-        expected = list(range(1, len(numbers) + 1))
-        self.assertEqual(numbers, expected, f"Phases must be sequential 1..N, found {numbers}")
+        for removed_bureaucracy in (
+            "setup receipt",
+            "activation manifest",
+            "setup-state.json",
+            "owner_local",
+            "tabletop",
+            "**Done when:**",
+        ):
+            with self.subTest(removed_bureaucracy=removed_bureaucracy):
+                self.assertNotIn(removed_bureaucracy, playbook)
 
-        for idx, match in enumerate(phase_matches):
-            start = match.end()
-            end = phase_matches[idx + 1].start() if idx + 1 < len(phase_matches) else len(prose)
-            body = prose[start:end]
-            with self.subTest(phase=numbers[idx]):
-                self.assertIn(
-                    "**Done when:**",
-                    body,
-                    f"Phase {numbers[idx]} must include a '**Done when:**' gate",
-                )
-
-        valid_sections = set(expected)
-        for m in re.finditer(r"\bsection\s+(\d+)\b", prose, flags=re.IGNORECASE):
-            num = int(m.group(1))
-            self.assertIn(num, valid_sections, f"Invalid section reference: {m.group(0)}")
-
-        for m in re.finditer(r"\bsections\s+(\d+)\s*(?:-|–|and)\s*(\d+)\b", prose, flags=re.IGNORECASE):
-            first, second = int(m.group(1)), int(m.group(2))
-            self.assertIn(first, valid_sections, f"Invalid section reference: {m.group(0)}")
-            self.assertIn(second, valid_sections, f"Invalid section reference: {m.group(0)}")
-            self.assertLessEqual(first, second, f"Out-of-order section range: {m.group(0)}")
-
-    def test_issue_template_matches_playbook_problem_report_fields(self) -> None:
-        template = _read_text(ISSUE_TEMPLATE_PATH)
-        playbook = _read_text(PLAYBOOK_PATH)
-
-        template_fields = re.findall(r"^\*\*([^*\n]+?):\*\*", template, flags=re.MULTILINE)
-        self.assertTrue(template_fields, "Expected bold field labels in problem_report.md")
-        self.assertNotIn("digest", template.lower(), "Removed SHA-256 digest should not linger in issue template")
-
-        report_blocks = re.findall(
-            r"```text\s*\n(Title:.*?)```",
-            playbook,
-            flags=re.DOTALL,
+    def test_field_guide_structure_and_size(self) -> None:
+        guide = _read_text(FIELD_GUIDE_PATH)
+        lf_bytes = len(guide.replace("\r\n", "\n").encode("utf-8"))
+        self.assertLessEqual(
+            lf_bytes,
+            22 * 1024,
+            f"FIELD-GUIDE.md should stay concise (<= 22 KiB, got {lf_bytes} bytes)",
         )
-        self.assertEqual(len(report_blocks), 1, "Expected one problem report preview block in AGENT-PLAYBOOK.md")
 
-        playbook_fields = [
-            m.group(1).strip()
-            for m in re.finditer(r"^([A-Za-z][A-Za-z0-9 /()-]+):", report_blocks[0], flags=re.MULTILINE)
-            if m.group(1).strip() != "Title"
-        ]
-        self.assertEqual(
-            playbook_fields,
-            template_fields,
-            "Problem report fields in AGENT-PLAYBOOK.md must match .github/ISSUE_TEMPLATE/problem_report.md",
-        )
-        self.assertIn("https://github.com/ZackHanson/eave-playbook/issues", playbook)
+        prose = _strip_code_blocks(guide)
+        section_matches = list(re.finditer(r"^##\s+(\d+)\.\s+.+$", prose, flags=re.MULTILINE))
+        self.assertGreaterEqual(len(section_matches), 5, "Expected numbered sections in FIELD-GUIDE.md")
+        numbers = [int(m.group(1)) for m in section_matches]
+        self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
+
+        for anchor in (
+            "32-bit float",
+            "TX1",
+            "safe to eject",
+            "sherpa-onnx",
+            "status: unreviewed",
+            "Unknown date",
+            "handed_off_to_sync_folder",
+            "127.0.0.1",
+            "Connection.backup",
+        ):
+            with self.subTest(anchor=anchor):
+                self.assertIn(anchor, guide)
 
     def test_canonical_yaml_and_index_jsonl_examples_match(self) -> None:
-        playbook = _read_text(PLAYBOOK_PATH)
-        md_blocks = re.findall(r"```markdown\s*\n(.*?)```", playbook, flags=re.DOTALL)
-        self.assertEqual(len(md_blocks), 1, "Expected one canonical Markdown transcript example")
+        guide = _read_text(FIELD_GUIDE_PATH)
+        md_blocks = re.findall(r"```markdown\s*\n(.*?)```", guide, flags=re.DOTALL)
+        self.assertEqual(len(md_blocks), 1, "Expected one canonical Markdown transcript example in FIELD-GUIDE.md")
         transcript = md_blocks[0]
 
         fm_match = re.match(r"^---\n(.*?)\n---\n", transcript, flags=re.DOTALL)
@@ -171,8 +194,8 @@ class PlaybookIntegrityTests(unittest.TestCase):
             with self.subTest(frontmatter_key=required_key):
                 self.assertIn(required_key, frontmatter)
 
-        json_blocks = re.findall(r"```json\s*\n(.*?)```", playbook, flags=re.DOTALL)
-        self.assertEqual(len(json_blocks), 1, "Expected one index.jsonl example block")
+        json_blocks = re.findall(r"```json\s*\n(.*?)```", guide, flags=re.DOTALL)
+        self.assertEqual(len(json_blocks), 1, "Expected one index.jsonl example block in FIELD-GUIDE.md")
         entry = json.loads(json_blocks[0].strip())
         self.assertIn(f'recording_id: {entry["recording_id"]}', frontmatter)
         self.assertEqual(entry["status"], "unreviewed")
@@ -185,58 +208,30 @@ class PlaybookIntegrityTests(unittest.TestCase):
         self.assertIn("[overlap]", transcript)
         self.assertIn(entry["recording_id"][:12], entry["path"])
 
-    def test_cli_commands_in_prose_exist_in_cli_block(self) -> None:
-        playbook = _read_text(PLAYBOOK_PATH)
-        cli_blocks = re.findall(r"```text\s*\n(eave setup.*?)```", playbook, flags=re.DOTALL)
-        self.assertEqual(len(cli_blocks), 1, "Expected one CLI summary block in Section 6")
+    def test_issue_template_matches_field_guide_problem_report_fields(self) -> None:
+        template = _read_text(ISSUE_TEMPLATE_PATH)
+        guide = _read_text(FIELD_GUIDE_PATH)
 
-        defined_cmds = {
-            m.group(1)
-            for m in re.finditer(r"^eave\s+([a-z][a-z0-9-]*)\b", cli_blocks[0], flags=re.MULTILINE)
-        }
-        self.assertIn("start", defined_cmds)
-        self.assertIn("report-problem", defined_cmds)
-        self.assertIn("uninstall", defined_cmds)
+        template_fields = re.findall(r"^\*\*([^*\n]+?):\*\*", template, flags=re.MULTILINE)
+        self.assertTrue(template_fields, "Expected bold field labels in problem_report.md")
 
-        prose = _strip_code_blocks(playbook)
-        referenced_cmds = {
-            m.group(1)
-            for m in re.finditer(r"`eave\s+([a-z][a-z0-9-]*)\b", prose)
-        }
-        missing = sorted(referenced_cmds - defined_cmds)
-        self.assertEqual(missing, [], f"CLI commands referenced in prose missing from CLI block: {missing}")
+        report_blocks = re.findall(
+            r"```text\s*\n(Title:.*?)```",
+            guide,
+            flags=re.DOTALL,
+        )
+        self.assertEqual(len(report_blocks), 1, "Expected one problem report template block in FIELD-GUIDE.md")
 
-    def test_crisp_defaults_and_no_removed_bureaucracy(self) -> None:
-        playbook = _read_text(PLAYBOOK_PATH)
-        for forbidden in (
-            "YAML or TOML",
-            "```powershell",
-            "setup receipt",
-            "activation manifest",
-            "owner_local",
-            "tabletop",
-            ".github/ISSUE_TEMPLATE/problem_report.md",
-        ):
-            with self.subTest(forbidden=forbidden):
-                self.assertNotIn(forbidden, playbook)
-
-        for anchor in (
-            "setup-state.json",
-            "status: unreviewed",
-            "Unknown date",
-            "handed_off_to_sync_folder",
-            "127.0.0.1",
-            "eave report-problem",
-            "eave uninstall",
-            "System.Speech",
-            "sherpa-onnx",
-            "connect_ex",
-            "getaddrinfo",
-            "completed_stages",
-            "RUNBOOK.md",
-        ):
-            with self.subTest(anchor=anchor):
-                self.assertIn(anchor, playbook)
+        guide_fields = [
+            m.group(1).strip()
+            for m in re.finditer(r"^([A-Za-z][A-Za-z0-9 /()-]+):", report_blocks[0], flags=re.MULTILINE)
+            if m.group(1).strip() != "Title"
+        ]
+        self.assertEqual(
+            guide_fields,
+            template_fields,
+            "Problem report fields in FIELD-GUIDE.md must match .github/ISSUE_TEMPLATE/problem_report.md",
+        )
 
     def test_no_private_leaks_in_public_docs(self) -> None:
         leak_patterns = [

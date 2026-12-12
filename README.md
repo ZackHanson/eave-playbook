@@ -1,22 +1,28 @@
 # Eave Playbook
 
-Automatically turn your voice recordings into private, AI-ready transcripts offline on your computer.
+Turn voice recordings from your microphone or drop-in folder into dated Markdown transcripts your everyday AI can read and search automatically.
 
-This guide is for **You**. The [agent playbook](AGENT-PLAYBOOK.md) is for your AI agent.
+This page is for **you**. The [agent playbook](AGENT-PLAYBOOK.md) (and its companion [field guide](FIELD-GUIDE.md)) are for your coding agent.
 
 ## What you'll get
 
-- **Automatic offline transcription:** Plug in your microphone or drop audio into a folder. Eave copies and transcribes everything locally without touching your originals.
-- **Built for AI:** Clean, timestamped transcripts with speaker labels, ready for your AI tools to search and use.
-- **Private by default:** Raw audio and voice profiles stay on your computer. Optionally sync finished transcripts to the cloud of your choice.
-- **Simple controls:** One place to check status, see when it's safe to unplug your mic, manage voices, or pause anytime.
+- **Low-effort daily flow:** Plug in your recorder or drop audio into a folder, get an honest safe-to-eject signal, and let Eave transcribe in the background.
+- **Built for your everyday AI:** Clean, dated Markdown transcripts ready for whichever AI tool you already use.
+- **Private and local by default:** Offline local transcription, read-only recorder safety, and local-only audio and voice profiles out of the box, with explicit choices if you prefer cloud transcription, transcripts-only, or optional extras.
+- **Zero technical quiz:** Your coding agent inspects your computer first, handles all software and model setup, and brings you only the choices that shape your routine, privacy, or cost.
 
 ## Get started
 
-1. **Open a coding agent** that can edit files and run commands on your computer. *(Only have a chat app? Ask it to help you set one up first.)*
+1. **Open a coding agent** (Claude Code, Codex, Cursor, or another agent that can edit files and run commands on your computer).
 2. **Paste the prompt below.**
-3. **Follow along.** Answer a few big-picture questions and any setup steps. When it's done, ask it to demo Eave and show you how to use it.
+3. **Follow along.** Answer a few big-picture questions and walk through one real recording to verify everything works with your everyday AI.
 
 ```text
-Download https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md to a temporary local file (outside any Git repo or synced folder), read it in full without summarizing, and set up a working voice-transcript system for me. Create and organize the project folder yourself.
+Read https://raw.githubusercontent.com/ZackHanson/eave-playbook/main/AGENT-PLAYBOOK.md and set up Eave with me. Inspect my computer first, recommend a setup that fits my machine and routine, and bring me only the choices that matter.
 ```
+
+If your agent cannot open a link directly, download or clone this repository first, open the folder in your agent, and ask it to read `AGENT-PLAYBOOK.md`.
+
+## Support
+
+If something stops working later, open your coding agent and ask it to follow [Ongoing support and shared lessons](AGENT-PLAYBOOK.md#ongoing-support-and-shared-lessons). For known setup tips or playbook bugs, see [GitHub issues](https://github.com/ZackHanson/eave-playbook/issues).
