@@ -119,13 +119,18 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "under 120 words",
             "everyday AI",
             "RUNBOOK.md",
-            "setup-finding",
-            "https://github.com/ZackHanson/eave-playbook/issues",
+            "Basic safety defaults",
+            "Send playbook issues back to the repo",
+            "gh issue create",
+            "https://github.com/ZackHanson/eave-playbook/issues/new",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, playbook)
 
-        for removed_bureaucracy in (
+        for removed_ceremony in (
+            "Non-negotiable guardrails",
+            "OS credential store",
+            "zero outbound network calls",
             "setup receipt",
             "activation manifest",
             "setup-state.json",
@@ -133,8 +138,8 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "tabletop",
             "**Done when:**",
         ):
-            with self.subTest(removed_bureaucracy=removed_bureaucracy):
-                self.assertNotIn(removed_bureaucracy, playbook)
+            with self.subTest(removed_ceremony=removed_ceremony):
+                self.assertNotIn(removed_ceremony, playbook)
 
     def test_field_guide_structure_and_size(self) -> None:
         guide = _read_text(FIELD_GUIDE_PATH)
@@ -159,11 +164,18 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "status: unreviewed",
             "Unknown date",
             "handed_off_to_sync_folder",
-            "127.0.0.1",
             "Connection.backup",
         ):
             with self.subTest(anchor=anchor):
                 self.assertIn(anchor, guide)
+
+        for removed_hardening in (
+            "127.0.0.1:9",
+            "CSRF",
+            "0700",
+        ):
+            with self.subTest(removed_hardening=removed_hardening):
+                self.assertNotIn(removed_hardening, guide)
 
     def test_canonical_yaml_and_index_jsonl_examples_match(self) -> None:
         guide = _read_text(FIELD_GUIDE_PATH)
@@ -176,20 +188,12 @@ class PlaybookIntegrityTests(unittest.TestCase):
         frontmatter = fm_match.group(1)
 
         for required_key in (
-            "schema_version:",
             "recording_id:",
             "status: unreviewed",
             "captured_at_local:",
-            "captured_at_utc:",
             "date_source:",
             "duration_seconds:",
-            "language:",
-            "local_audio_ref:",
-            "source_files:",
             "speakers:",
-            "pipeline:",
-            "embedder:",
-            "quality_flags:",
         ):
             with self.subTest(frontmatter_key=required_key):
                 self.assertIn(required_key, frontmatter)

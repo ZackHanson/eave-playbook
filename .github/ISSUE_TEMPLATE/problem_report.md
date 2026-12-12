@@ -1,27 +1,19 @@
 ---
-name: Setup or usage problem
-about: Report a problem with the Eave playbook, setup, or ongoing use
+name: Playbook issue or improvement
+about: Report something in the Eave playbook that was unclear, broken, outdated, or needed a workaround
 title: ""
 ---
 
-Use made-up/synthetic examples and safe diagnostics only. Do not include real
-audio files, transcripts, voice profiles or embeddings, speaker names, device
-serials, personal paths, credentials or tokens, raw configuration, databases,
-full logs, or screenshots of real transcripts. Private issues are still external
-disclosures. Review the report before submitting.
+Please leave out API keys/secrets and personal recordings or transcripts before submitting.
 
-**Problem occurs during:** setup / ongoing use
+**Playbook version:**
 
-**Component and revision:** playbook version / custom implementation revision
+**Playbook section or step:**
 
-**Environment:** broad OS/architecture, broad CPU/GPU/RAM class, relevant public software/codec/model versions
+**What went wrong:**
 
-**Expected behavior:**
+**Environment:** (OS, hardware/recorder, transcription tool/model)
 
-**Actual behavior:** fixed error category or safe description
+**Workaround used:**
 
-**Steps to reproduce:** made-up/synthetic audio inputs only
-
-**Reproduced with synthetic data:** yes / no / not tried
-
-**Workaround or repairs attempted:**
+**Suggested playbook improvement:**
