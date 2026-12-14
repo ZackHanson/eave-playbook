@@ -36,8 +36,7 @@ Success centers on four goals:
   During setups, respect the user's chosen local-vs-cloud mode without silently
   switching.
 - **Basic data safety:** Do not delete recorder files or silently overwrite
-  existing transcripts unless the owner explicitly asked, and keep speaker naming
-  explicit when voice ID is enabled.
+  existing transcripts unless the owner explicitly asked.
 - **Repository scope:** Public GitHub repository at
   `https://github.com/ZackHanson/eave-playbook` (`origin`). Documentation-only
   playbook repository; no application runtime or private data lives here.
@@ -53,13 +52,16 @@ checks, and whitespace). After verification, commit and push changes to
 
 ## Current work
 
-- **State (December 12, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-  to `2026-12-12.5` to remove all "everyday AI" usage and verification steps
-  from the playbook, keeping the setup focused on producing clean dated
-  Markdown transcripts in the owner's chosen folder. Updated
-  [README.md](README.md) and [tests/test_playbook.py](tests/test_playbook.py)
-  to match.
+- **State (December 14, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
+  to `2026-12-14.1` to take a high-level, outcome-driven approach — letting the
+  user's agent work through implementation details while preserving the core
+  safety boundaries (no unasked deletes/overwrites, no silent local-vs-cloud
+  switching, copy+verify before unplugging, no private data in public issues)
+  and the five non-obvious real-world gotchas. Cut leftover safety/formatting
+  ceremony (including "unreviewed" transcript tags, standalone explicit voice
+  naming, hardcoded paths, and rigid word/CLI formatting rules) and updated
+  [tests/test_playbook.py](tests/test_playbook.py) to match.
 - **Checks:** Verified `python -m unittest discover -s tests -v` (8/8 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-12.5`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-14.1`)
   in a fresh empty project folder and refine based on real setup runs.

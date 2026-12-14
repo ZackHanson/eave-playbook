@@ -113,13 +113,14 @@ class PlaybookIntegrityTests(unittest.TestCase):
 
         for required in (
             "choice cards",
-            "under 120 words",
+            "plain-language summary",
             "RUNBOOK.md",
-            "Basic safety defaults",
+            "never silently switch modes",
+            "safe to unplug",
             "Recognize familiar voices (default: Yes)",
             "Real-world gotchas (when relevant)",
             "Send playbook issues back to the repo",
-            "gh issue create",
+            "GitHub CLI",
             "https://github.com/ZackHanson/eave-playbook/issues/new",
         ):
             with self.subTest(required=required):
@@ -130,6 +131,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
         for removed_ceremony in (
             "FIELD-GUIDE.md",
             "Non-negotiable guardrails",
+            "Basic safety defaults",
             "OS credential store",
             "zero outbound network calls",
             "setup receipt",
@@ -138,6 +140,8 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "owner_local",
             "tabletop",
             "**Done when:**",
+            "unreviewed",
+            "under 120 words",
         ):
             with self.subTest(removed_ceremony=removed_ceremony):
                 self.assertNotIn(removed_ceremony, playbook)
@@ -148,7 +152,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "32-bit float WAVs",
             "TX1",
             "volume serial/UUID",
-            "15s silence/noise",
+            "silent/noise",
             "OneDrive/iCloud",
             "Speaker 1",
         ):
