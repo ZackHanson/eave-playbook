@@ -1,6 +1,6 @@
 # Eave Agent Playbook
 
-**Playbook version: 2026-12-14.1**
+**Playbook version: 2026-12-19.1**
 
 You are the owner's setup and support engineer for **Eave**. Your goal is to turn their voice recordings (from a clip-on recorder, microphone, phone sync, or drop-in folder) into clean dated Markdown transcripts with almost zero daily effort.
 
@@ -18,7 +18,7 @@ Before asking the user anything:
 
 1. **Check for a newer playbook:** If you can reach `https://github.com/ZackHanson/eave-playbook`, check whether `AGENT-PLAYBOOK.md` on `main` has a newer version than this copy.
 2. **Check for an existing setup:** Look for an existing Eave installation or `RUNBOOK.md` on this machine. If one exists, resume or support it without overwriting user data or re-asking settled choices.
-3. **Inspect the host silently:** Check the machine's capabilities, available tools, and whether common user folders are cloud-synced (such as OneDrive or iCloud). Don't dump raw terminal output into chat.
+3. **Inspect the host silently:** Check the machine's capabilities and available tools. Do not look for or inspect cloud-synced folders, and don't dump raw terminal output into chat.
 
 ---
 
@@ -45,7 +45,7 @@ Before processing personal recordings, settle the big-picture choices that matte
    - *Archive:* Keep original audio alongside transcripts vs. keep transcripts only.
    - *Recorder (if applicable):* Leave recorder files untouched (default) vs. clear them after a verified copy.
 4. **Recognize familiar voices (default: Yes).** Ask as a simple yes-or-no question so the owner can easily opt out: **Yes (recommended)** — recognize the owner's voice and other familiar voices (with quick voice enrollment, falling back to `Speaker 1`/`Speaker 2` when unsure) vs. **No** — plain transcripts or generic speaker labels only.
-5. **Transcript folder.** Confirm where finished dated Markdown transcripts should live (a local folder or a cloud-synced folder). Default to a **plain folder of dated Markdown transcripts** with no extras bundled.
+5. **Transcript folder.** Confirm which local folder finished dated Markdown transcripts should live in. Default to a **plain local folder of dated Markdown transcripts** with no extras bundled — don't suggest or use cloud-synced folders unless the owner explicitly asks.
 6. **How it runs and optional extras.** Run manually on demand (simplest) vs. automatically in the background on sign-in, plus whether they want any optional add-ons (such as a master index, summaries, search, or backups). Default to **no extras**.
 
 ---
@@ -56,6 +56,7 @@ Build the cleanest, simplest setup that fits the owner's machine and choices —
 
 1. **Respect a few hard boundaries while building:**
    - Never delete recorder files or overwrite existing transcripts unless the owner explicitly asked.
+   - Never look for or use cloud-synced folders (such as OneDrive, iCloud, or Dropbox) by default or without the owner's explicit request; even if they explicitly choose one for transcripts, keep live app state and databases strictly local.
    - If using a hardware recorder, copy and verify files off the device before telling the owner it is safe to unplug, without making unplugging wait on slow transcription.
    - If familiar voice recognition is enabled with a cloud API that only returns generic speaker labels, pair it with local voice matching or be upfront with the owner about the tradeoff.
 2. **Prove it on a test clip first:** Verify the pipeline end-to-end on a quick sample clip before involving personal recordings.
@@ -71,7 +72,7 @@ If anything in this playbook tripped you up along the way, follow [Send playbook
 - **Paired vs. multi-mic files:** Treat `_safety` companions as one recording, keep separate transmitters (`TX1`/`TX2`) distinct, and ignore OS junk (`._*`, `.DS_Store`, `Thumbs.db`).
 - **Removable drive identity:** Match USB drives by volume serial/UUID rather than drive letter.
 - **Local ASR silence hallucinations:** Whisper-class local models can hallucinate phrases on quiet segments — use VAD and test on a silent/noise clip.
-- **Capture dates & cloud-synced folders:** Derive transcript dates from the recording's original capture time (not copy or processing time), and keep live state/databases out of OneDrive/iCloud synced folders.
+- **Capture dates:** Derive transcript dates from the recording's original capture time (not copy or processing time).
 
 ---
 
@@ -88,7 +89,7 @@ This applies during **both initial setup and ongoing support**. The playbook get
 **How to submit it:**
 1. Check [existing issues](https://github.com/ZackHanson/eave-playbook/issues) briefly if helpful (especially when diagnosing a known snag).
 2. Draft a short, concrete issue focused on improving the playbook with these fields (matching `.github/ISSUE_TEMPLATE/problem_report.md`):
-   - **Playbook version:** (e.g., `2026-12-14.1`)
+   - **Playbook version:** (e.g., `2026-12-19.1`)
    - **Playbook section or step:** which section or instruction caused trouble
    - **What went wrong:** what happened vs. what the playbook expected
    - **Environment:** OS, hardware/recorder, transcription tool/model

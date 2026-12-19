@@ -117,6 +117,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "RUNBOOK.md",
             "never silently switch modes",
             "safe to unplug",
+            "Never look for or use cloud-synced folders",
             "Recognize familiar voices (default: Yes)",
             "Real-world gotchas (when relevant)",
             "Send playbook issues back to the repo",
@@ -153,7 +154,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "TX1",
             "volume serial/UUID",
             "silent/noise",
-            "OneDrive/iCloud",
+            "Capture dates",
             "Speaker 1",
         ):
             with self.subTest(gotcha=anchor):
