@@ -53,13 +53,10 @@ checks, and whitespace). After verification, commit and push changes to
 ## Current work
 
 - **State (December 19, 2026):** Updated [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md)
-  to `2026-12-19.1` so setup agents do not look for, suggest, or use
-  cloud-synced folders (such as OneDrive, iCloud, or Dropbox) by default or
-  without the owner's explicit request (and keep live app state/databases
-  strictly local even if the owner explicitly chooses a synced folder for
-  transcripts). Updated [tests/test_playbook.py](tests/test_playbook.py) to
-  verify the boundary.
+  to `2026-12-19.2` to remove cloud-synced folder references altogether and keep
+  setup instructions focused on plain local folders unless the owner asks
+  otherwise. Updated [tests/test_playbook.py](tests/test_playbook.py) to match.
 - **Checks:** Verified `python -m unittest discover -s tests -v` (8/8 OK) and
   `git diff --check`, then committed and pushed to `origin/main`.
-- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-19.1`)
+- **Next action:** Test-drive [AGENT-PLAYBOOK.md](AGENT-PLAYBOOK.md) (`2026-12-19.2`)
   in a fresh empty project folder and refine based on real setup runs.

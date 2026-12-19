@@ -117,7 +117,7 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "RUNBOOK.md",
             "never silently switch modes",
             "safe to unplug",
-            "Never look for or use cloud-synced folders",
+            "plain local folder",
             "Recognize familiar voices (default: Yes)",
             "Real-world gotchas (when relevant)",
             "Send playbook issues back to the repo",
@@ -143,6 +143,9 @@ class PlaybookIntegrityTests(unittest.TestCase):
             "**Done when:**",
             "unreviewed",
             "under 120 words",
+            "cloud-synced",
+            "OneDrive",
+            "iCloud",
         ):
             with self.subTest(removed_ceremony=removed_ceremony):
                 self.assertNotIn(removed_ceremony, playbook)
